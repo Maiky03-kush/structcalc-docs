@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>structcalc — Structural Engineering for Revit</title>
+  <meta name="description" content="Professional structural engineering plugin for Autodesk Revit 2022-2026. AISC 360-22, ACI 318-19, Eurocodes, NSR-10. 30-day free trial.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1a1a2e;
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: #fff;
+      padding: 80px 24px 72px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.8rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero h1 span { color: #60a5fa; }
+    .hero p  { font-size: 1.2rem; max-width: 600px; margin: 0 auto 36px; color: #cbd5e1; }
+    .badge {
+      display: inline-block;
+      background: #1e40af;
+      color: #bfdbfe;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin: 0 4px 16px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; text-decoration: none; }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); }
+    .btn-outline:hover { border-color: #fff; text-decoration: none; }
+
+    /* ── SECTIONS ── */
+    section { padding: 64px 24px; }
+    .container { max-width: 980px; margin: 0 auto; }
+    h2 { font-size: 1.9rem; font-weight: 700; margin-bottom: 8px; }
+    .section-sub { color: #64748b; margin-bottom: 40px; font-size: 1.05rem; }
+
+    /* ── FEATURE GRID ── */
+    .features { background: #f8fafc; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 28px 24px;
+    }
+    .feature-card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p  { font-size: 0.92rem; color: #475569; }
+
+    /* ── CALCULATORS TABLE ── */
+    .calcs table { width: 100%; border-collapse: collapse; }
+    .calcs th { text-align: left; padding: 10px 16px; background: #1e3a5f; color: #fff; font-size: 0.88rem; }
+    .calcs td { padding: 10px 16px; border-bottom: 1px solid #e2e8f0; font-size: 0.92rem; vertical-align: top; }
+    .calcs tr:last-child td { border-bottom: none; }
+    .calcs tr:nth-child(even) td { background: #f8fafc; }
+
+    /* ── REQUIREMENTS ── */
+    .requirements { background: #f8fafc; }
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .req-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .req-card .label { font-size: 0.78rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    .req-card .value { font-size: 0.97rem; font-weight: 600; color: #1a1a2e; }
+
+    /* ── TRIAL ── */
+    .trial {
+      background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .trial h2 { color: #fff; }
+    .trial .section-sub { color: #bfdbfe; }
+    .trial .btn-white { background: #fff; color: #1e40af; }
+    .trial .btn-white:hover { background: #eff6ff; text-decoration: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a1a2e;
+      color: #94a3b8;
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.88rem;
+    }
+    footer a { color: #60a5fa; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <p>
+      <span class="badge">Revit 2022–2026</span>
+      <span class="badge">30-day free trial</span>
+      <span class="badge">Fully offline</span>
+    </p>
+    <h1><span>structcalc</span><br>Structural Engineering for Revit</h1>
+    <p>Stop copying numbers into spreadsheets. Calculate steel, concrete, and seismic directly inside your Revit model — with validated material data and code references built in.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://apps.autodesk.com" target="_blank">Download on App Store</a>
+      <a class="btn btn-outline" href="user-guide.html">User Guide</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container">
+    <h2>Everything a structural engineer needs inside Revit</h2>
+    <p class="section-sub">20+ calculators covering the major structural standards. No external software, no manual transcription.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="icon">&#128221;</div>
+        <h3>Validated Material Data</h3>
+        <p>Reads Young's modulus, yield stress, density, and Poisson ratio directly from the model's StructuralAsset. Flags incomplete or missing assets before calculating.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#9881;</div>
+        <h3>20+ Code Calculators</h3>
+        <p>AISC 360-22, ACI 318-19, ASCE 7-22, NSR-10, EN 1993-1-1, EN 1992-1-1, EN 1998-1. Results include the exact code section reference.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#128202;</div>
+        <h3>Section Optimizer</h3>
+        <p>Finds the lightest W-section that satisfies your Mu, Vu, and Lb constraints simultaneously. Shows optimal and runner-up options.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#127760;</div>
+        <h3>5 Languages</h3>
+        <p>Full UI and report localization in English, Spanish, German, French, and Russian. Switch language without restarting Revit.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#129504;</div>
+        <h3>AI Structural Analyst</h3>
+        <p>Connects to Claude API (BYOK) to explain calculation results in plain language and color-code elements in the 3D view.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">&#128196;</div>
+        <h3>Professional Reports</h3>
+        <p>Export to CSV or plain text with project metadata, author info, code references, and mandatory disclaimer. Ready to attach to your calculation package.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATORS -->
+<section class="calcs">
+  <div class="container">
+    <h2>Calculators Reference</h2>
+    <p class="section-sub">All calculations include full formula trace and code reference.</p>
+    <table>
+      <thead>
+        <tr><th>Standard</th><th>Scope</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>AISC 360-22</strong></td><td>Beam flexure (Ch. F) &amp; shear (Ch. G) &middot; Column buckling (Ch. E) &amp; biaxial interaction (Ch. H) &middot; Bolts &amp; welds (Ch. J)</td></tr>
+        <tr><td><strong>ACI 318-19</strong></td><td>RC slab flexure (&#167;22.2) &middot; Two-way punching shear (&#167;22.6)</td></tr>
+        <tr><td><strong>ASCE 7-22</strong></td><td>Seismic ELF base shear (&#167;12.8) &middot; Floor forces</td></tr>
+        <tr><td><strong>NSR-10</strong></td><td>Colombian seismic code &middot; Bilinear Fa/Fv interpolation (Table A.2.3)</td></tr>
+        <tr><td><strong>EN 1993-1-1</strong></td><td>Steel beam (&#167;6.2.5/6.2.6) &middot; Column buckling &#167;6.3.1 (Ayrton-Perry) &middot; Curves a0/a/b/c/d</td></tr>
+        <tr><td><strong>EN 1992-1-1</strong></td><td>RC slab flexure (&#167;6.1) &middot; Punching shear (&#167;6.4.3)</td></tr>
+        <tr><td><strong>EN 1998-1</strong></td><td>Seismic base shear &#167;4.3.3.2 &middot; Type 1 spectrum &middot; Soil types A&ndash;E</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section class="requirements">
+  <div class="container">
+    <h2>System Requirements</h2>
+    <p class="section-sub">One installer covers all supported Revit versions.</p>
+    <div class="req-grid">
+      <div class="req-card">
+        <div class="label">Revit</div>
+        <div class="value">2022 &middot; 2023 &middot; 2024 &middot; 2025 &middot; 2026</div>
+      </div>
+      <div class="req-card">
+        <div class="label">Operating System</div>
+        <div class="value">Windows 10 / 11 (64-bit)</div>
+      </div>
+      <div class="req-card">
+        <div class="label">Internet</div>
+        <div class="value">Not required<br><small style="color:#64748b;font-weight:400">(optional for AI feature)</small></div>
+      </div>
+      <div class="req-card">
+        <div class="label">Disk Space</div>
+        <div class="value">~15 MB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIAL CTA -->
+<section class="trial">
+  <div class="container">
+    <h2>30-Day Free Trial</h2>
+    <p class="section-sub">No credit card. No registration. Full access to every calculator from day one.</p>
+    <a class="btn btn-white" href="https://apps.autodesk.com" target="_blank">Get structcalc on the App Store</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>
+      <a href="user-guide.html">User Guide</a> &nbsp;&middot;&nbsp;
+      <a href="mailto:manrogo2000@gmail.com">Support</a>
+    </p>
+    <p style="margin-top:12px">structcalc is not affiliated with or endorsed by Autodesk, Inc.</p>
+  </div>
+</footer>
+
+</body>
+</html>
